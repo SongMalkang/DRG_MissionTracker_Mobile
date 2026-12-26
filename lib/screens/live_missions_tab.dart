@@ -111,11 +111,15 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
     });
   }
 
+  /// 화면에 실제로 적용되는 시즌 (데이터에 없으면 최신 시즌으로 대체)
+  String get _season => MissionService.resolveSeason(
+      widget.currentSeason, _missionService.availableSeasons);
+
   void _changeSeason(int change) {
     final available = _missionService.availableSeasons;
     if (available.isEmpty) return;
 
-    int currentIdx = available.indexOf(widget.currentSeason);
+    int currentIdx = available.indexOf(_season);
     if (currentIdx == -1) currentIdx = available.indexOf("s0");
     if (currentIdx == -1) currentIdx = 0;
 
@@ -135,7 +139,7 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
   /// 캐시된 필터+정렬 결과 반환. targetUtc/season/dataVersion 변경 시만 재계산.
   List<Mission> _getFilteredMissions(DateTime targetUtc) {
     if (targetUtc == _cachedTargetUtc &&
-        widget.currentSeason == _cachedSeason &&
+        _season == _cachedSeason &&
         _dataVersion == _cachedDataVersion) {
       return _cachedFiltered;
     }
@@ -144,7 +148,7 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
 
     // 시즌 필터링
     final filteredList = sourceList
-        .where((m) => m.seasons.contains(widget.currentSeason))
+        .where((m) => m.seasons.contains(_season))
         .toList();
 
     // 정렬 우선순위: 1) Double XP  2) Watchlist 매칭  3) 바이옴명
@@ -168,7 +172,7 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
 
     _cachedFiltered = filteredList;
     _cachedTargetUtc = targetUtc;
-    _cachedSeason = widget.currentSeason;
+    _cachedSeason = _season;
     _cachedDataVersion = _dataVersion;
 
     return filteredList;
@@ -223,9 +227,9 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
     final localDisplayTime = targetUtc.toLocal();
     final filteredList = _getFilteredMissions(targetUtc);
 
-    final seasonLabel = widget.currentSeason == "s0"
+    final seasonLabel = _season == "s0"
         ? i18n[widget.lang]!['standard']!
-        : "SEASON ${widget.currentSeason.replaceAll('s', '')}";
+        : "SEASON ${_season.replaceAll('s', '')}";
 
     return Stack(
       children: [
@@ -310,7 +314,7 @@ class _LiveMissionsTabState extends State<LiveMissionsTab> {
                           ],
                         )
                       : ListView.builder(
-                          key: ValueKey('missions_${targetUtc.toIso8601String()}_${widget.currentSeason}'),
+                          key: ValueKey('missions_${targetUtc.toIso8601String()}_$_season'),
                           itemCount: filteredList.length,
                           itemBuilder: (context, index) {
                             final mission = filteredList[index];

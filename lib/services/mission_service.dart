@@ -114,7 +114,10 @@ class MissionService with ListenerMixin, NetworkFetchMixin, CacheManagementMixin
       await saveCache(AppConstants.cachedMissionFile, response.body);
       await _saveCacheTimestamp();
 
-      _status = DataStatus.online;
+      // 다운로드에 성공해도 현재 슬롯이 없으면 수집이 멈춘 오래된 데이터다.
+      _status = hasCurrentSlot(_allMissions, DateTime.now().toUtc())
+          ? DataStatus.online
+          : DataStatus.outdated;
       _lastError = null;
       _isInitialized = true;
       notifyListeners();
@@ -288,6 +291,17 @@ class MissionService with ListenerMixin, NetworkFetchMixin, CacheManagementMixin
       }
     }
   }
+
+  // ── Season ──────────────────────────────────────────────────────────────
+  /// 선택 시즌이 데이터에 없으면 가장 최신 시즌으로 대체한다.
+  /// (업스트림이 새 시즌을 아직 반영하지 않은 경우 빈 목록 방지)
+  static String resolveSeason(String requested, List<String> available) {
+    if (available.isEmpty || available.contains(requested)) return requested;
+    return available.last;
+  }
+
+  static bool hasCurrentSlot(Map<String, List<Mission>> missions, DateTime utcNow) =>
+      missions.containsKey(getTimeKey(utcNow));
 
   // ── Helpers ─────────────────────────────────────────────────────────────
   static String getTimeKey(DateTime utcTime) {

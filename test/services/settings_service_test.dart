@@ -23,9 +23,9 @@ void main() {
       expect(lang, 'CN');
     });
 
-    test('getSeason 기본값은 s6', () async {
+    test('getSeason 기본값은 s7', () async {
       final season = await service.getSeason();
-      expect(season, 's6');
+      expect(season, 's7');
     });
 
     test('saveSeason + getSeason 라운드트립', () async {

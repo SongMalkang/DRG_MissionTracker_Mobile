@@ -65,6 +65,28 @@ void main() {
     });
   });
 
+  group('MissionService.resolveSeason', () {
+    test('데이터에 있는 시즌은 그대로 사용', () {
+      expect(MissionService.resolveSeason('s6', ['s0', 's6', 's7']), 's6');
+    });
+
+    test('데이터에 없는 시즌은 최신 시즌으로 대체', () {
+      expect(MissionService.resolveSeason('s7', ['s0', 's5', 's6']), 's6');
+    });
+
+    test('데이터가 없으면 요청값 유지', () {
+      expect(MissionService.resolveSeason('s7', []), 's7');
+    });
+  });
+
+  group('MissionService.hasCurrentSlot', () {
+    test('현재 슬롯 유무로 오래된 데이터를 구분', () {
+      final now = DateTime.utc(2026, 12, 26, 8, 10);
+      expect(MissionService.hasCurrentSlot({'2026-12-26T08:00:00Z': []}, now), true);
+      expect(MissionService.hasCurrentSlot({'2026-12-06T08:00:00Z': []}, now), false);
+    });
+  });
+
   group('MissionService - Listener Management', () {
     test('addListener / removeListener는 예외 없이 동작', () {
       final service = MissionService();

@@ -9,6 +9,7 @@ const Map<String, Color> seasonColors = {
   's4': Color(0xFFCD7F32),
   's5': Color(0xFF90CAF9),
   's6': Color(0xFFCE93D8),
+  's7': Color(0xFF4DD0E1),
 };
 
 const Map<String, String> seasonLabels = {
@@ -19,6 +20,7 @@ const Map<String, String> seasonLabels = {
   's4': 'S4',
   's5': 'S5',
   's6': 'S6',
+  's7': 'S7',
 };
 
 // ── 시즌 뱃지 (공유 위젯) ────────────────────────────────────────────────────
@@ -54,11 +56,10 @@ class SeasonBadge extends StatelessWidget {
       );
     }
 
-    // 다중 시즌: 작은 점들로 표시 (최대 4개)
-    final shown = seasons.take(4).toList();
+    // 다중 시즌: 작은 점들로 표시
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: shown.map((s) {
+      children: seasons.map((s) {
         final color = seasonColors[s] ?? Colors.white24;
         return Container(
           margin: const EdgeInsets.only(left: 2),

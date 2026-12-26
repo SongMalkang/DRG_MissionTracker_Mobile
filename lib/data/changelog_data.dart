@@ -3,6 +3,20 @@
 // key: pubspec.yaml의 version (예: '1.1.0')
 
 const Map<String, Map<String, String>> changelogData = {
+  '2.1.0': {
+    'KR': '• 시즌 7 지원: 시즌 선택 및 시즌 뱃지 추가.\n'
+        '• 신규 경고 추가: 고중력, 미확인 경고 (누락된 코어 오염 포함).\n'
+        '• 시즌 7 오버클럭 22개 추가 (총 182개).\n'
+        '• 오래된 미션 데이터가 최신처럼 표시되던 문제를 수정했습니다.',
+    'EN': '• Season 7 support: season selector and season badge.\n'
+        '• New warnings: High Gravity, Unidentified Warning (plus missing Core Corruption).\n'
+        '• Added 22 Season 7 overclocks (182 total).\n'
+        '• Fixed stale mission data being shown as up to date.',
+    'CN': '• 支持第7赛季：赛季选择及赛季徽章。\n'
+        '• 新增警告：高重力、未识别警告（并补充核心腐化）。\n'
+        '• 新增22个第7赛季超频（共182个）。\n'
+        '• 修复过期任务数据被显示为最新数据的问题。',
+  },
   '2.0.1': {
     'KR': '• 누락된 오버클럭을 추가하고 등급/설명을 수정하였습니다.\n'
         '• 오버클럭 아이콘에 등급별 프레임을 추가했습니다 (Clean/Balanced/Unstable).\n'

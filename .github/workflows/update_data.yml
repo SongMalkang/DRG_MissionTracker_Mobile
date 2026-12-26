@@ -22,9 +22,12 @@ jobs:
           python-version: '3.10'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests certifi 'cryptography>=45'
 
+      # 일부만 실패해도 받은 데이터는 커밋하고, 마지막 단계에서 실패로 표시한다.
       - name: Run Fetch Script
+        id: fetch
+        continue-on-error: true
         run: python scripts/fetch_daily_missions.py
 
       - name: Poll for Deep Dive (Thursday only)
@@ -46,3 +49,9 @@ jobs:
           git config --local user.name "SongMalkang"
           git add data/
           git diff --cached --quiet && echo "No changes to commit" || (git commit -m "data: update missions [skip ci]" && git push)
+
+      - name: Report fetch failure
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::doublexp.net 수집에 실패했습니다. Run Fetch Script 로그를 확인하세요."
+          exit 1

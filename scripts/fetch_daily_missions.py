@@ -2,67 +2,115 @@ import sys
 import io
 import argparse
 import time
-import requests
 import json
 import os
 from datetime import datetime, timedelta, timezone
 
+from doublexp_client import BASE_URL, DoubleXpClient
+
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 
+SEASON7_START = "2026-12-03"
+
+client = DoubleXpClient()
+
+
+def _mission_path():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.normpath(os.path.join(script_dir, '..', 'data', 'daily_missions.json'))
+
+
+def _load_existing_slots(path, dates):
+    """기존 파일에서 dates에 속하는 슬롯만 읽는다."""
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            existing = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {ts: ms for ts, ms in existing.items() if ts[:10] in dates}
+
+
+def compact_missions(raw):
+    """doublexp.net 원본을 앱용 압축 포맷으로 변환."""
+    slots = {}
+    for ts, content in raw.items():
+        if not isinstance(content, dict) or "Biomes" not in content:
+            continue
+        missions_list = []
+        for biome_name, missions in content["Biomes"].items():
+            for m in missions:
+                warnings = m.get("MissionWarnings") or []
+                missions_list.append({
+                    "b": biome_name,
+                    "t": m.get("PrimaryObjective"),
+                    "so": m.get("SecondaryObjective"),
+                    "cn": m.get("CodeName"),
+                    "l": int(m.get("Length", 1)),
+                    "c": int(m.get("Complexity", 1)),
+                    "bf": m.get("MissionMutator") or None,
+                    "df": ", ".join(warnings) if warnings else None,
+                    "s": m.get("included_in", [])
+                })
+        slots[ts] = missions_list
+    return slots
+
+
+def lacks_season7(slots):
+    """시즌7 출시 이후 데이터인데 s7 미션이 하나도 없으면 True."""
+    current = [m for ts, ms in slots.items() if ts[:10] >= SEASON7_START for m in ms]
+    return bool(current) and not any("s7" in m["s"] for m in current)
+
+
 def fetch_bulk_data():
-    """오늘과 내일의 미션 데이터를 doublexp.net에서 가져와 압축 포맷으로 저장."""
-    base_url = "https://doublexp.net/static/json/bulkmissions/"
-    dates = [(datetime.now(timezone.utc) + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(0, 2)]
-    optimized_data = {}
+    """오늘과 내일의 미션 데이터를 저장. 오늘 데이터를 받지 못하면 False."""
+    base_url = f"{BASE_URL}/static/json/bulkmissions/"
+    now = datetime.now(timezone.utc)
+    dates = [(now + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(0, 2)]
+    out_path = _mission_path()
+    fetched = {}
+    fetched_dates = set()
 
     for date in dates:
         url = f"{base_url}{date}.json"
         print(f"Fetching {url}...")
         try:
-            res = requests.get(url, timeout=15)
-            if res.status_code == 200:
-                raw = res.json()
-                for ts, content in raw.items():
-                    if not isinstance(content, dict):
-                        continue
-
-                    missions_list = []
-                    biomes = content.get("Biomes", {})
-                    for biome_name, missions in biomes.items():
-                        for m in missions:
-                            mutator = m.get("MissionMutator")
-                            warnings = m.get("MissionWarnings", [])
-
-                            missions_list.append({
-                                "b": biome_name,
-                                "t": m.get("PrimaryObjective"),
-                                "so": m.get("SecondaryObjective"),
-                                "cn": m.get("CodeName"),
-                                "l": int(m.get("Length", 1)),
-                                "c": int(m.get("Complexity", 1)),
-                                "bf": mutator if mutator else None,
-                                "df": ", ".join(warnings) if warnings else None,
-                                "s": m.get("included_in", [])
-                            })
-                    optimized_data[ts] = missions_list
-            else:
-                print(f"Failed to fetch {date}: Status {res.status_code}")
+            res = client.get(url, timeout=15)
+            if res.status_code != 200:
+                print(f"::warning::미션 {date}: HTTP {res.status_code}")
+                continue
+            slots = compact_missions(res.json())
+            if not any(ts[:10] == date for ts in slots):
+                print(f"::warning::미션 {date}: 해당 날짜의 슬롯 없음")
+                continue
+            fetched.update(slots)
+            fetched_dates.add(date)
         except Exception as e:
-            print(f"Error processing {date}: {e}")
+            print(f"::warning::미션 {date} 수집 실패: {e}")
 
-    if optimized_data:
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        out_path = os.path.join(script_dir, '..', 'data', 'daily_missions.json')
-        out_path = os.path.normpath(out_path)
+    if fetched:
+        # 이번에 받지 못한 날짜는 기존 파일의 슬롯을 유지한다.
+        missing = [d for d in dates if d not in fetched_dates]
+        merged = {**_load_existing_slots(out_path, missing), **fetched}
+        merged = dict(sorted(merged.items()))
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
         with open(out_path, 'w', encoding='utf-8') as f:
-            json.dump(optimized_data, f, ensure_ascii=False)
+            json.dump(merged, f, ensure_ascii=False)
         print(f"💾 저장 위치: {out_path}")
-        print(f"✅ 최적화 완료: {len(optimized_data)} 개의 타임슬롯 저장됨")
+        print(f"✅ 최적화 완료: {len(merged)} 개의 타임슬롯 저장됨")
 
-        has_double_xp = any(m['bf'] == "Double XP" for ms in optimized_data.values() for m in ms)
+        has_double_xp = any(m['bf'] == "Double XP" for ms in merged.values() for m in ms)
         print(f"🔍 Double XP 데이터 포함 여부: {has_double_xp}")
+        if lacks_season7(fetched):
+            print("::warning::업스트림 데이터에 시즌7(s7)이 없음. 게임 내 미션과 다를 수 있음")
+
+    ok = dates[0] in fetched_dates
+    _write_summary([
+        "### Missions",
+        f"- **결과**: {'✅ 갱신' if ok else '❌ 오늘 데이터 수집 실패'}",
+        f"- **받은 날짜**: {', '.join(sorted(fetched_dates)) or '없음'}",
+    ])
+    return ok
 
 
 def _write_summary(lines):
@@ -149,7 +197,7 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
         # 폴링 대상은 이번 주 목요일 DD (다음 주 선점 후보 제외, 목요일 업데이트 전용)
         poll_thursday = thursday
         date_str = poll_thursday.strftime('%Y-%m-%d')
-        url = f"https://doublexp.net/static/json/DD_{date_str}T11-00-00Z.json"
+        url = f"{BASE_URL}/static/json/DD_{date_str}T11-00-00Z.json"
 
         # ── 이미 최신 데이터인지 확인 (재실행 방어) ──
         if existing_thursday_value == date_str and existing_names:
@@ -186,7 +234,7 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
 
             # HEAD 요청으로 가볍게 존재 확인
             try:
-                head_res = requests.head(url, timeout=10)
+                head_res = client.head(url, timeout=10)
                 print(f"[POLL]   HEAD → HTTP {head_res.status_code}")
 
                 if head_res.status_code != 200:
@@ -195,7 +243,7 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
                 else:
                     # URL이 200 → GET으로 실제 데이터 확인
                     try:
-                        get_res = requests.get(url, timeout=15)
+                        get_res = client.get(url, timeout=15)
                         if get_res.status_code == 200:
                             data = get_res.json()
 
@@ -259,13 +307,14 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
         # (while True는 위에서 return 또는 타임아웃으로 종료됨)
 
     # ── 기존 원샷 모드 (poll_mode=False) ───────────────────────────────────────
+    fetch_error = False
     for thu in candidates:
         date_str = thu.strftime('%Y-%m-%d')
-        url = f"https://doublexp.net/static/json/DD_{date_str}T11-00-00Z.json"
+        url = f"{BASE_URL}/static/json/DD_{date_str}T11-00-00Z.json"
         print(f"Fetching Deep Dive: {url}...")
 
         try:
-            res = requests.get(url, timeout=15)
+            res = client.get(url, timeout=15)
             if res.status_code == 200:
                 data = res.json()
 
@@ -290,7 +339,7 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
                     print(f"ℹ️ {date_str}: 기존 데이터와 동일 (thursday: {existing_thursday_value}), 건너뜀")
                     summary.append(f"- **결과**: ✅ 동일 데이터 (변경 없음)")
                     _write_summary(summary)
-                    return
+                    return True
 
                 data["thursday"] = date_str
 
@@ -304,17 +353,21 @@ def fetch_deep_dive(poll_mode=False, poll_max_seconds=1500):
                 summary.append(f"  - Normal: {normal.get('Biome', 'N/A')} - {normal.get('CodeName', 'N/A')}")
                 summary.append(f"  - Elite: {elite.get('Biome', 'N/A')} - {elite.get('CodeName', 'N/A')}")
                 _write_summary(summary)
-                return  # 성공하면 즉시 종료
+                return True  # 성공하면 즉시 종료
             else:
                 print(f"⚠️ {date_str}: Status {res.status_code}")
+                # 404는 아직 게시 전이라는 뜻이므로 장애로 보지 않는다.
+                fetch_error = fetch_error or res.status_code != 404
                 summary.append(f"- **{date_str}**: HTTP {res.status_code}")
         except Exception as e:
+            fetch_error = True
             print(f"⚠️ {date_str}: {e}")
             summary.append(f"- **{date_str}**: 오류 - {e}")
 
     print("ℹ️ Deep Dive: 새 데이터 없음 (기존 데이터 유지)")
     summary.append("- **결과**: ⚠️ 새 데이터 없음 (기존 유지)")
     _write_summary(summary)
+    return not fetch_error
 
 
 if __name__ == "__main__":
@@ -336,5 +389,8 @@ if __name__ == "__main__":
     if args.poll:
         fetch_deep_dive(poll_mode=True, poll_max_seconds=args.poll_max_seconds)
     else:
-        fetch_bulk_data()
-        fetch_deep_dive()
+        missions_ok = fetch_bulk_data()
+        deep_dive_ok = fetch_deep_dive()
+        if not (missions_ok and deep_dive_ok):
+            print("::error::doublexp.net 수집 실패. 앱에 최신 데이터가 반영되지 않음")
+            sys.exit(1)

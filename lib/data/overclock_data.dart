@@ -1,10 +1,10 @@
 import '../models/overclock_model.dart';
 
-/// 160개 전체 오버클럭 정적 데이터
+/// 182개 전체 오버클럭 정적 데이터
 /// 출처: https://deeprockgalactic.wiki.gg/wiki/Weapon_Overclocks
 const List<DwarfCharacter> allDwarves = [
   // ════════════════════════════════════════════════════════════════
-  // DRILLER (39 OCs)
+  // DRILLER (44 OCs)
   // ════════════════════════════════════════════════════════════════
   DwarfCharacter(
     dwarfClass: DwarfClass.driller,
@@ -56,7 +56,7 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'driller_sludge_sludge_blast', name: 'Sludge Blast', tier: OverclockTier.unstable, effect: 'Normal shot fires 5 projectiles (shotgun), Damage converted to Kinetic, No puddles on normal shot', icon: 'icon_upgrade_shotgun_blast'),
         ],
       ),
-      // ── Subata 120 (6 OCs) ──
+      // ── Subata 120 (8 OCs) ──
       Weapon(
         id: 'subata_120',
         name: 'Subata 120',
@@ -65,12 +65,14 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'driller_subata_chain_hit', name: 'Chain Hit', tier: OverclockTier.clean, effect: '75% chance to ricochet to nearby enemy', icon: 'icon_upgrade_ricoshet'),
           Overclock(id: 'driller_subata_homebrew_powder', name: 'Homebrew Powder', tier: OverclockTier.clean, effect: 'Damage randomly between x0.8 and x1.4', icon: 'icon_overclock_change_of_higher_damage'),
           Overclock(id: 'driller_subata_oversized_magazine', name: 'Oversized Magazine', tier: OverclockTier.balanced, effect: '+10 Magazine Size, -1 Rate of Fire', icon: 'icon_upgrade_clip_size'),
+          Overclock(id: 'driller_subata_elemental_primer', name: 'Elemental Primer', tier: OverclockTier.balanced, effect: 'Hits make enemies take more elemental damage and burn or freeze sooner, -4 Damage, -48 Max Ammo', icon: 'icon_upgrade_temperature'),
           Overclock(id: 'driller_subata_automatic_fire', name: 'Automatic Fire', tier: OverclockTier.unstable, effect: 'Full-auto mode, +2 Rate of Fire, x2 Base Spread, x3.5 Recoil', icon: 'icon_upgrade_fire_rate'),
           Overclock(id: 'driller_subata_explosive_reload', name: 'Explosive Reload', tier: OverclockTier.unstable, effect: 'Last 3 bullets in magazine deal AoE damage, -50% Max Ammo, -50% Magazine Size', icon: 'icon_overclock_special_magazine'),
           Overclock(id: 'driller_subata_tranquilizer_rounds', name: 'Tranquilizer Rounds', tier: OverclockTier.unstable, effect: '50% chance to Stun for 3s, -4 Magazine Size, -4 Rate of Fire', icon: 'icon_upgrade_stun'),
+          Overclock(id: 'driller_subata_neurotoxin_minelets', name: 'Neurotoxin Minelets', tier: OverclockTier.unstable, effect: 'Bullets that hit terrain become neurotoxin proximity mines, x0.5 Damage, x0.5 Rate of Fire', icon: 'icon_overclock_neuro'),
         ],
       ),
-      // ── Experimental Plasma Charger (6 OCs) ──
+      // ── Experimental Plasma Charger (7 OCs) ──
       Weapon(
         id: 'experimental_plasma_charger',
         name: 'Experimental Plasma Charger',
@@ -82,9 +84,10 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'driller_epc_heavy_hitter', name: 'Heavy Hitter', tier: OverclockTier.balanced, effect: '+60% Normal Damage, -32 Battery, -2 Rate of Fire', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'driller_epc_overcharger', name: 'Overcharger', tier: OverclockTier.unstable, effect: '+50% Charged Damage, +50% Charged AoE, +50% Charged Shot Ammo Use, No Charged Shot Terrain Damage', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'driller_epc_persistent_plasma', name: 'Persistent Plasma', tier: OverclockTier.unstable, effect: 'Charged Shot leaves plasma field (6s), -20 Charged Shot Damage, -20 Battery', icon: 'icon_upgrade_duration_v2'),
+          Overclock(id: 'driller_epc_field_magnifier', name: 'Field Magnifier', tier: OverclockTier.unstable, effect: 'Shots grow in size and damage in flight, +5 Normal Shot Area Damage, x0.8 Initial Damage, x0.5 Projectile Velocity, x0.25 Rate of Fire', icon: 'icon_upgrade_area'),
         ],
       ),
-      // ── Colette Wave Cooker (6 OCs) ──
+      // ── Colette Wave Cooker (8 OCs) ──
       Weapon(
         id: 'colette_wave_cooker',
         name: 'Colette Wave Cooker',
@@ -94,15 +97,17 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'driller_colette_super_focus_lens', name: 'Super Focus Lens', tier: OverclockTier.clean, effect: '+4 Damage, -0.5m Beam Width', icon: 'icon_upgrade_aim'),
           Overclock(id: 'driller_colette_diffusion_ray', name: 'Diffusion Ray', tier: OverclockTier.balanced, effect: '+1.5m Beam Width, -2 Damage, Reduced Range', icon: 'icon_upgrade_bullet_penetration'),
           Overclock(id: 'driller_colette_mega_power_supply', name: 'Mega Power Supply', tier: OverclockTier.balanced, effect: '+80 Ammo, -1 Damage', icon: 'icon_upgrade_ammo'),
+          Overclock(id: 'driller_colette_sinusoidal_amplifier', name: 'Sinusoidal Amplifier', tier: OverclockTier.balanced, effect: 'Damage oscillates between -3 and +9 every 6.3s, +1.5/s Cooling Rate', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'driller_colette_blistering_necrosis', name: 'Blistering Necrosis', tier: OverclockTier.unstable, effect: 'Damage leaves permanent damage bonus on enemies, -50 Ammo, -1 Damage', icon: 'icon_upgrade_weakspot'),
           Overclock(id: 'driller_colette_gamma_contamination', name: 'Gamma Contamination', tier: OverclockTier.unstable, effect: 'Killed enemies leave radiation field, -2 Damage, +50% Heat Generation', icon: 'icon_upgrade_radioactive'),
+          Overclock(id: 'driller_colette_brain_wave_scrambler', name: 'Brain Wave Scrambler', tier: OverclockTier.unstable, effect: '6% chance per hit to mind control a Grunt for 10s, x0.7 Damage, x0.55 Damage vs Grunts', icon: 'icon_upgrade_special'),
         ],
       ),
     ],
   ),
 
   // ════════════════════════════════════════════════════════════════
-  // ENGINEER (39 OCs)
+  // ENGINEER (45 OCs)
   // ════════════════════════════════════════════════════════════════
   DwarfCharacter(
     dwarfClass: DwarfClass.engineer,
@@ -153,7 +158,7 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'engineer_lok1_smart_trigger_os', name: 'Smяt Trigger OS™', tier: OverclockTier.unstable, effect: 'Automatic fire with near-instant lock-on, Drastically reduced max lock capacity', icon: 'icon_upgrade_light'),
         ],
       ),
-      // ── Deepcore 40mm PGL (6 OCs) ──
+      // ── Deepcore 40mm PGL (9 OCs) ──
       Weapon(
         id: 'deepcore_40mm_pgl',
         name: 'Deepcore 40mm PGL',
@@ -163,11 +168,14 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'engineer_pgl_pack_rat', name: 'Pack Rat', tier: OverclockTier.clean, effect: '+2 Max Ammo', icon: 'icon_upgrade_ammo'),
           Overclock(id: 'engineer_pgl_compact_rounds', name: 'Compact Rounds', tier: OverclockTier.balanced, effect: '+4 Max Ammo, -10 Area Damage, -0.5m AoE Radius', icon: 'icon_upgrade_ammo'),
           Overclock(id: 'engineer_pgl_rj250_compound', name: 'RJ250 Compound', tier: OverclockTier.balanced, effect: 'Launcher jump ability, -25 Area Damage', icon: 'icon_overclock_explosion_jump'),
+          Overclock(id: 'engineer_pgl_manual_detonator', name: 'Manual Detonator', tier: OverclockTier.balanced, effect: 'Hold trigger to stick the grenade and grow the blast (+70 Area Damage/s, up to 2s), x0.7 Projectile Velocity', icon: 'icon_upgrade_explosion'),
           Overclock(id: 'engineer_pgl_fat_boy', name: 'Fat Boy', tier: OverclockTier.unstable, effect: '+300 Area Damage (Radiation), Leaves radiation zone, -70% Max Ammo, -70% AoE Radius', icon: 'icon_upgrade_area_damage'),
           Overclock(id: 'engineer_pgl_hyper_propellant', name: 'Hyper Propellant', tier: OverclockTier.unstable, effect: '+350 Direct Damage, +350% Projectile Velocity, -2 Max Ammo, -70% AoE Radius', icon: 'icon_upgrade_projectile_speed'),
+          Overclock(id: 'engineer_pgl_smart_cluster', name: 'Smart Cluster', tier: OverclockTier.unstable, effect: 'Splits into 7 target-seeking grenades, x0.3 Direct Damage, x0.8 Area Damage, x0.8 AoE Radius, x0.7 Projectile Velocity, -2 Max Ammo', icon: 'icon_upgrade_special'),
+          Overclock(id: 'engineer_pgl_supercell_payload', name: 'Supercell Payload', tier: OverclockTier.unstable, effect: 'Leaves an electric field dealing 84% of Area Damage per second, No explosion damage', icon: 'icon_upgrade_electricity'),
         ],
       ),
-      // ── Breach Cutter (7 OCs) ──
+      // ── Breach Cutter (8 OCs) ──
       Weapon(
         id: 'breach_cutter',
         name: 'Breach Cutter',
@@ -178,11 +186,12 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'engineer_bc_stronger_plasma_current', name: 'Stronger Plasma Current', tier: OverclockTier.clean, effect: '+50 Beam DPS, +0.5s Projectile Lifetime', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'engineer_bc_return_to_sender', name: 'Return to Sender', tier: OverclockTier.balanced, effect: 'Beam reverses direction on trigger release, -6 Max Ammo', icon: 'icon_overclock_forth_and_back_linecutter'),
           Overclock(id: 'engineer_bc_high_voltage_crossover', name: 'High Voltage Crossover', tier: OverclockTier.balanced, effect: 'Electrocutes enemies, -40% Magazine Size', icon: 'icon_upgrade_electricity'),
+          Overclock(id: 'engineer_bc_velocity_rounds', name: 'Velocity Rounds', tier: OverclockTier.balanced, effect: 'x1.4 Projectile Velocity, x1.3 Max Ammo, x1.67 Magazine Size, Beam damage increases in flight, x0.25 Armor Damage, Lower initial damage', icon: 'icon_upgrade_projectile_speed'),
           Overclock(id: 'engineer_bc_spinning_death', name: 'Spinning Death', tier: OverclockTier.unstable, effect: 'Beam spins and moves slowly, +150% Beam Width, +250% Projectile Lifetime, -50% Beam DPS, -2 Max Ammo', icon: 'icon_upgrade_special'),
           Overclock(id: 'engineer_bc_inferno', name: 'Inferno', tier: OverclockTier.unstable, effect: 'Beam sets enemies on fire, -75% Beam DPS, +100% Projectile Lifetime', icon: 'icon_upgrade_heat'),
         ],
       ),
-      // ── Shard Diffractor (6 OCs) ──
+      // ── Shard Diffractor (8 OCs) ──
       Weapon(
         id: 'shard_diffractor',
         name: 'Shard Diffractor',
@@ -192,15 +201,17 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'engineer_sd_automated_beam_controller', name: 'Automated Beam Controller', tier: OverclockTier.balanced, effect: '+100 Ammo, +4 Discharge Rate, -0.2 Recharge Time, Continuous fire until empty', icon: 'icon_upgrade_fire_rate'),
           Overclock(id: 'engineer_sd_feedback_loop', name: 'Feedback Loop', tier: OverclockTier.balanced, effect: 'Increases radius and damage of AoE while beam fires, Stacks continuously', icon: 'icon_upgrade_area'),
           Overclock(id: 'engineer_sd_volatile_impact_reactor', name: 'Volatile Impact Reactor', tier: OverclockTier.balanced, effect: 'Turns terrain into magma that damages and ignites enemies', icon: 'icon_upgrade_special'),
+          Overclock(id: 'engineer_sd_prismatic_lens', name: 'Prismatic Lens', tier: OverclockTier.balanced, effect: 'Splits into 8 beams, up to 5 lock onto targets near the crosshair, x0.4 Direct Damage, x0.3 Area Damage, x0.5 AoE Radius', icon: 'icon_upgrade_shotgun_blast'),
           Overclock(id: 'engineer_sd_plastcrete_catalyst', name: 'Plastcrete Catalyst', tier: OverclockTier.unstable, effect: 'Reacts with plascrete platforms, increasing AoE damage and range, Triggers explosions', icon: 'icon_upgrade_explosion'),
           Overclock(id: 'engineer_sd_overdrive_booster', name: 'Overdrive Booster', tier: OverclockTier.unstable, effect: 'Press reload while firing for x2.5 damage, Immobilizes operator', icon: 'icon_upgrade_damage_general'),
+          Overclock(id: 'engineer_sd_shield_transfer_module', name: 'Shield Transfer Module', tier: OverclockTier.unstable, effect: 'Recharges teammate shields, Turrets and fully shielded dwarves radiate damage when hit, x1.9 Direct Damage, No heat, No area damage on regular hits', icon: 'icon_upgrade_resistance'),
         ],
       ),
     ],
   ),
 
   // ════════════════════════════════════════════════════════════════
-  // GUNNER (42 OCs)
+  // GUNNER (47 OCs)
   // ════════════════════════════════════════════════════════════════
   DwarfCharacter(
     dwarfClass: DwarfClass.gunner,
@@ -254,21 +265,23 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'gunner_hurricane_cluster_charges', name: 'Cluster Charges', tier: OverclockTier.unstable, effect: 'Hold reload to release 7 bomblets from missiles, x2 Damage, Reduced capacity', icon: 'icon_overclock_special_magazine'),
         ],
       ),
-      // ── "Bulldog" Heavy Revolver (6 OCs) ──
+      // ── "Bulldog" Heavy Revolver (8 OCs) ──
       Weapon(
         id: 'bulldog_revolver',
         name: '"Bulldog" Heavy Revolver',
         isPrimary: false,
         overclocks: [
           Overclock(id: 'gunner_bulldog_chain_hit', name: 'Chain Hit', tier: OverclockTier.clean, effect: '+75% Weakpoint ricochet chance to nearby enemy', icon: 'icon_upgrade_ricoshet'),
+          Overclock(id: 'gunner_bulldog_stopping_power', name: 'Stopping Power', tier: OverclockTier.clean, effect: '+50% Stun Chance, +1.5s Stun Duration, +30% Damage vs Stunned, Slows stun-immune targets by 50% for 2s', icon: 'icon_upgrade_stun'),
           Overclock(id: 'gunner_bulldog_homebrew_powder', name: 'Homebrew Powder', tier: OverclockTier.balanced, effect: 'Damage randomly between x0.75 and x2', icon: 'icon_overclock_change_of_higher_damage'),
           Overclock(id: 'gunner_bulldog_volatile_bullets', name: 'Volatile Bullets', tier: OverclockTier.balanced, effect: '+300% Damage vs Burning enemies, -10 Damage', icon: 'icon_upgrade_heat'),
           Overclock(id: 'gunner_bulldog_six_shooter', name: 'Six Shooter', tier: OverclockTier.balanced, effect: '+2 Rate of Fire, +8 Max Ammo, -2 Damage', icon: 'icon_upgrade_clip_size'),
           Overclock(id: 'gunner_bulldog_elephant_rounds', name: 'Elephant Rounds', tier: OverclockTier.unstable, effect: '+100% Damage, -13 Max Ammo, +71% Spread, +150% Recoil, -50% Weakpoint Bonus', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'gunner_bulldog_magic_bullets', name: 'Magic Bullets', tier: OverclockTier.unstable, effect: 'Bullets home to weakpoints, -20% Damage, -4 Max Ammo', icon: 'icon_upgrade_ricoshet'),
+          Overclock(id: 'gunner_bulldog_dismantler_rounds', name: 'Dismantler Rounds', tier: OverclockTier.unstable, effect: 'Armor hit explodes when it breaks or after 3s, x0.75 Damage, x0.5 Rate of Fire', icon: 'icon_upgrade_armor_breaking'),
         ],
       ),
-      // ── BRT7 Burst Fire Gun (7 OCs) ──
+      // ── BRT7 Burst Fire Gun (8 OCs) ──
       Weapon(
         id: 'brt7_burst_fire',
         name: 'BRT7 Burst Fire Gun',
@@ -276,6 +289,7 @@ const List<DwarfCharacter> allDwarves = [
         overclocks: [
           Overclock(id: 'gunner_brt7_composite_casings', name: 'Composite Casings', tier: OverclockTier.clean, effect: '+36 Max Ammo, +1 Rate of Fire', icon: 'icon_upgrade_fire_rate'),
           Overclock(id: 'gunner_brt7_full_chamber_seal', name: 'Full Chamber Seal', tier: OverclockTier.clean, effect: '+1 Damage, -0.2 Reload Time', icon: 'icon_upgrade_damage_general'),
+          Overclock(id: 'gunner_brt7_magnetic_barrel_alignment', name: 'Magnetic Barrel Alignment', tier: OverclockTier.clean, effect: '+4 Rate of Fire, x0.5 Recoil', icon: 'icon_upgrade_fire_rate'),
           Overclock(id: 'gunner_brt7_compact_mags', name: 'Compact Mags', tier: OverclockTier.balanced, effect: '+84 Max Ammo, -1 Rate of Fire, +0.4 Reload Time', icon: 'icon_upgrade_ammo'),
           Overclock(id: 'gunner_brt7_experimental_rounds', name: 'Experimental Rounds', tier: OverclockTier.balanced, effect: '+9 Damage, -6 Magazine Size, -36 Max Ammo', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'gunner_brt7_electro_minelets', name: 'Electro Minelets', tier: OverclockTier.unstable, effect: 'Bullets leave electric mines, -1 Damage, -6 Magazine Size', icon: 'icon_upgrade_electricity'),
@@ -283,7 +297,7 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'gunner_brt7_lead_spray', name: 'Lead Spray', tier: OverclockTier.unstable, effect: 'Fires 12 pellets (shotgun), -50% Weakpoint Bonus, +100% Spread', icon: 'icon_upgrade_special'),
         ],
       ),
-      // ── ArmsKore Coil Gun (6 OCs) ──
+      // ── ArmsKore Coil Gun (8 OCs) ──
       Weapon(
         id: 'armskore_coil_gun',
         name: 'ArmsKore Coil Gun',
@@ -293,15 +307,17 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'gunner_coilgun_ultra_magnetic', name: 'Ultra-Magnetic', tier: OverclockTier.clean, effect: '+50% Charge Speed, Reduces Charge Shot Base Spread', icon: 'icon_upgrade_duration_v2'),
           Overclock(id: 'gunner_coilgun_backfeeding_module', name: 'Backfeeding Module', tier: OverclockTier.balanced, effect: 'Regain ammo on overkill damage, -2 Direct Damage', icon: 'icon_upgrade_ammo'),
           Overclock(id: 'gunner_coilgun_the_mole', name: 'The Mole', tier: OverclockTier.balanced, effect: 'Shots penetrate terrain, -10 Ammo, -50% Charge Speed', icon: 'icon_upgrade_bullet_penetration'),
+          Overclock(id: 'gunner_coilgun_trick_shot', name: 'Trick Shot', tier: OverclockTier.balanced, effect: 'Shots ricochet, x1.5 Charge Speed, No terrain penetration, x0.5 Trail Duration', icon: 'icon_upgrade_ricoshet'),
           Overclock(id: 'gunner_coilgun_hellfire', name: 'Hellfire', tier: OverclockTier.unstable, effect: 'Trail sets enemies on fire, +40 Ammo, -50% Direct Damage, +100% Trail Duration', icon: 'icon_upgrade_heat'),
           Overclock(id: 'gunner_coilgun_triple_tech_chambers', name: 'Triple-Tech Chambers', tier: OverclockTier.unstable, effect: '+350% Fully Charged Damage, Fully charged shots consume 2 ammo, -20 Ammo', icon: 'icon_upgrade_damage_general'),
+          Overclock(id: 'gunner_coilgun_delayed_discharge', name: 'Delayed Discharge', tier: OverclockTier.unstable, effect: 'Trail expires in a 190-damage lightning burst, -3s Trail Duration, -240 Ammo', icon: 'icon_upgrade_electricity'),
         ],
       ),
     ],
   ),
 
   // ════════════════════════════════════════════════════════════════
-  // SCOUT (40 OCs)
+  // SCOUT (46 OCs)
   // ════════════════════════════════════════════════════════════════
   DwarfCharacter(
     dwarfClass: DwarfClass.scout,
@@ -355,7 +371,7 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'scout_drak_thermal_exhaust_feedback', name: 'Thermal Exhaust Feedback', tier: OverclockTier.unstable, effect: 'Up to +12 fire damage per shot above 50% heat, +0.8s Overheat Duration, x1.2 Heat per Shot', icon: 'icon_upgrade_heat'),
         ],
       ),
-      // ── Jury-Rigged Boomstick (6 OCs) ──
+      // ── Jury-Rigged Boomstick (8 OCs) ──
       Weapon(
         id: 'jury_rigged_boomstick',
         name: 'Jury-Rigged Boomstick',
@@ -367,9 +383,11 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'scout_boomstick_shaped_shells', name: 'Shaped Shells', tier: OverclockTier.balanced, effect: '-50% Base Spread, -4 Max Ammo', icon: 'icon_upgrade_aim'),
           Overclock(id: 'scout_boomstick_jumbo_shells', name: 'Jumbo Shells', tier: OverclockTier.unstable, effect: '+8 Damage, -10 Max Ammo, +0.5s Reload Time', icon: 'icon_upgrade_damage_general'),
           Overclock(id: 'scout_boomstick_double_barrel', name: 'Double Barrel', tier: OverclockTier.unstable, effect: 'x5.5 Front AoE Shock Wave Damage, x2 Pellets, -50% Magazine Size, -50% Max Ammo, x2 Recoil, x1.5 Base Spread', icon: 'icon_upgrade_special'),
+          Overclock(id: 'scout_boomstick_shockwave_amplifier', name: 'Shockwave Amplifier', tier: OverclockTier.unstable, effect: 'Fires one large projectile that explodes 10m away, +90 Blast Wave Damage, -0.6 Reload Time, No pellets, x0.6 Max Ammo', icon: 'icon_upgrade_area_damage'),
+          Overclock(id: 'scout_boomstick_shell_shocker', name: 'Shell Shocker', tier: OverclockTier.unstable, effect: 'Pellets stop 5m away and leave electric fields for 5s, -3 Pellets, x2.5 Base Spread', icon: 'icon_upgrade_electricity'),
         ],
       ),
-      // ── Zhukov NUK17 (5 OCs) ──
+      // ── Zhukov NUK17 (8 OCs) ──
       Weapon(
         id: 'zhukov_nuk17',
         name: 'Zhukov NUK17',
@@ -377,12 +395,15 @@ const List<DwarfCharacter> allDwarves = [
         overclocks: [
           Overclock(id: 'scout_zhukov_minimal_magazines', name: 'Minimal Magazines', tier: OverclockTier.clean, effect: '+75 Max Ammo, -0.4 Reload Time', icon: 'icon_upgrade_speed'),
           Overclock(id: 'scout_zhukov_custom_casings', name: 'Custom Casings', tier: OverclockTier.balanced, effect: '+30 Max Ammo, +1 Rate of Fire, -2 Damage', icon: 'icon_upgrade_clip_size'),
+          Overclock(id: 'scout_zhukov_berzerkovs', name: 'Berzerkovs', tier: OverclockTier.balanced, effect: 'Emptying the magazine scares nearby enemies, +2 Damage, x2 Base Spread', icon: 'icon_upgrade_damage_general'),
+          Overclock(id: 'scout_zhukov_tactical_mobility', name: 'Tactical Mobility', tier: OverclockTier.balanced, effect: 'x1.5 Movement Speed while firing, x0.5 Horizontal Spread, -2 Rate of Fire', icon: 'icon_upgrade_movement_speed'),
           Overclock(id: 'scout_zhukov_cryo_minelets', name: 'Cryo Minelets', tier: OverclockTier.unstable, effect: 'Shots leave cryo minelets on surfaces, -1 Damage, -10 Magazine Size', icon: 'icon_upgrade_cold'),
           Overclock(id: 'scout_zhukov_embedded_detonators', name: 'Embedded Detonators', tier: OverclockTier.unstable, effect: 'Reload detonates embedded bullets, -6 Damage, -20 Magazine Size, -400 Max Ammo', icon: 'icon_overclock_special_magazine'),
           Overclock(id: 'scout_zhukov_gas_recycling', name: 'Gas Recycling', tier: OverclockTier.unstable, effect: '+6 Damage, +250% Armor Breaking, No Weakpoint Bonus, x1.5 Spread, -50% Movement Speed', icon: 'icon_upgrade_damage_general'),
+          Overclock(id: 'scout_zhukov_high_caliber_rounds', name: 'High Caliber Rounds', tier: OverclockTier.unstable, effect: '+6 Damage, x1.5 Weakpoint Damage, x0.25 Base Spread, x0.5 Rate of Fire, -250 Max Ammo, -20 Magazine Size', icon: 'icon_upgrade_weakspot'),
         ],
       ),
-      // ── Nishanka Boltshark X-80 (6 OCs) ──
+      // ── Nishanka Boltshark X-80 (7 OCs) ──
       Weapon(
         id: 'nishanka_boltshark_x80',
         name: 'Nishanka Boltshark X-80',
@@ -394,6 +415,7 @@ const List<DwarfCharacter> allDwarves = [
           Overclock(id: 'scout_boltshark_fire_bolt', name: 'Fire Bolt', tier: OverclockTier.balanced, effect: 'Bolts set enemies on fire (AoE), -10 Direct Damage, -10 Max Ammo', icon: 'icon_upgrade_heat'),
           Overclock(id: 'scout_boltshark_bodkin_points', name: 'Bodkin Points', tier: OverclockTier.unstable, effect: '+100% Armor Breaking, +20% Weakpoint Bonus, -30 Direct Damage', icon: 'icon_upgrade_ricoshet'),
           Overclock(id: 'scout_boltshark_trifork_volley', name: 'Trifork Volley', tier: OverclockTier.unstable, effect: 'Fires 3 bolts, -33% Direct Damage per bolt, +5 Max Ammo', icon: 'icon_overclock_last_shell_higher_damage'),
+          Overclock(id: 'scout_boltshark_quickdraw_quiver', name: 'Quickdraw Quiver', tier: OverclockTier.unstable, effect: '-0.8 Normal Bolt Reload Time, x1.75 Max Ammo, x0.34 Special Ammo, x2 Bolt Switching Time', icon: 'icon_upgrade_speed'),
         ],
       ),
     ],

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsService {
   static const String _langKey = 'selected_lang';
   static const String _seasonKey = 'selected_season';
+  static const String _defaultSeason = 's7';
   static const String _warningsKey = 'show_warnings';
 
   /// 기기 로케일 기반 기본 언어 결정 (저장된 값 없을 때 최초 1회 사용)
@@ -46,10 +47,10 @@ class SettingsService {
   Future<String> getSeason() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(_seasonKey) ?? 's6';
+      return prefs.getString(_seasonKey) ?? _defaultSeason;
     } catch (e) {
       debugPrint('SettingsService.getSeason failed: $e');
-      return 's6';
+      return _defaultSeason;
     }
   }
 
