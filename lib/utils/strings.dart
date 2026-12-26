@@ -111,6 +111,9 @@ const Map<String, Map<String, String>> i18n = {
     'Duck and Cover': '탄막 지옥',
     'Ebonite Outbreak': '에보나이트 발생',
     'Scrab Nesting Grounds': '스크랩 둥지',
+    'Core Corruption': '코어 오염',
+    'High Gravity': '고중력',
+    'Unidentified Warning': '미확인 경고',
 
     // Deep Dive Secondary Objectives
     'Extract Resinite Masses': '레지나이트 추출',
@@ -377,6 +380,9 @@ const Map<String, Map<String, String>> i18n = {
     'Duck and Cover': 'Duck and Cover',
     'Ebonite Outbreak': 'Ebonite Outbreak',
     'Scrab Nesting Grounds': 'Scrab Nesting Grounds',
+    'Core Corruption': 'Core Corruption',
+    'High Gravity': 'High Gravity',
+    'Unidentified Warning': 'Unidentified Warning',
     // Deep Dive Secondary Objectives
     'Extract Resinite Masses': 'Extract Resinite Masses',
     'Build Liquid Morkite Pipeline': 'Build Liquid Morkite Pipeline',
@@ -638,6 +644,9 @@ const Map<String, Map<String, String>> i18n = {
     'Duck and Cover': '卧倒！',
     'Ebonite Outbreak': '乌木爆发',
     'Scrab Nesting Grounds': '虫巢地带',
+    'Core Corruption': '核心腐化',
+    'High Gravity': '高重力',
+    'Unidentified Warning': '未识别警告',
     // Deep Dive Secondary Objectives
     'Extract Resinite Masses': '提取树脂矿',
     'Build Liquid Morkite Pipeline': '液态墨石提取',

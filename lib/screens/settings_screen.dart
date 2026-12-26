@@ -101,10 +101,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     widget.onLangChange(prev);
   }
 
+  /// 화면에 실제로 적용되는 시즌 (데이터에 없으면 최신 시즌으로 대체)
+  String get _season => MissionService.resolveSeason(
+      _selectedSeason, _missionService.availableSeasons);
+
   void _nextSeason() {
     final available = _missionService.availableSeasons;
     if (available.isEmpty) return;
-    final idx = available.indexOf(_selectedSeason);
+    final idx = available.indexOf(_season);
     final next = available[(idx + 1) % available.length];
     setState(() {
       _selectedSeason = next;
@@ -115,7 +119,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _prevSeason() {
     final available = _missionService.availableSeasons;
     if (available.isEmpty) return;
-    final idx = available.indexOf(_selectedSeason);
+    final idx = available.indexOf(_season);
     final prev = available[(idx - 1 + available.length) % available.length];
     setState(() {
       _selectedSeason = prev;
@@ -233,9 +237,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final langMap = i18n[_selectedLang]!;
-    final seasonLabel = _selectedSeason == "s0"
+    final seasonLabel = _season == "s0"
         ? langMap['standard']!
-        : "SEASON ${_selectedSeason.replaceAll('s', '')}";
+        : "SEASON ${_season.replaceAll('s', '')}";
 
     return ColoredBox(
       color: const Color(0xFF0D0D0D), // Scaffold 바깥 영역 배경

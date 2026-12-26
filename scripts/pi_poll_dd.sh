@@ -11,6 +11,7 @@
 #   git config user.name "SongMalkang"
 #   git config user.email "SongMalkang@users.noreply.github.com"
 #   chmod +x scripts/pi_poll_dd.sh
+#   pip install requests certifi 'cryptography>=45'
 #
 #   crontab -e
 #   # KST 기준 (UTC+9): UTC 11:00 = KST 20:00
@@ -54,8 +55,8 @@ log "[START] Deep Dive Thursday poll (max ${POLL_TIMEOUT}s)"
 if [ ! -d "$REPO_DIR/.git" ]; then
     log "[ERROR] Repo not found at $REPO_DIR"; exit 1
 fi
-if ! python3 -c "import requests" 2>/dev/null; then
-    log "[ERROR] python3 requests not available"; exit 1
+if ! python3 -c "import requests, certifi, cryptography.x509.verification" 2>/dev/null; then
+    log "[ERROR] python3 requests/certifi/cryptography(>=45) not available"; exit 1
 fi
 
 cd "$REPO_DIR"

@@ -108,6 +108,10 @@ WARNINGS: list[str] = [
     "Pit Jaw Colony",
     "Regenerative Bugs",
     "Scrab Nesting Grounds",
+    # Season 5 / Season 7
+    "Core Corruption",
+    "High Gravity",
+    "Unidentified Warning",
 ]
 
 # ── Wiki 파일명 직접 지정 ─────────────────────────────────────────────────────
@@ -122,12 +126,15 @@ DIRECT_WIKI_FILES: dict[str, str] = {
     "Industrial Sabotage":       "Sabotage icon.png",
     # Season 6+ Warnings (API 검증 완료)
     "Regenerative Bugs":         "Warning regenerative bugs icon.png",
+    "Core Corruption":           "Warning core corruption icon.png",
+    "High Gravity":              "Warning high gravity icon.png",
+    "Unidentified Warning":      "Warning unidentified warning icon.png",
+    "Secret Secondary":          "Anomaly secret secondary icon.png",
     # 아래 항목은 wiki에 파일 없음 → MANUAL_URLS에 직접 추가하거나 나중에 수동 저장
     # "Deep Scan":               ???   (위키 미등록, Season 3+ 신규 미션)
     # "Heavy Excavation":        ???   (위키 미등록, Season 5+ 신규 미션)
     # "Ossuary Depths":          ???   (위키 미등록, Season 5 바이옴)
     # "Blood Sugar":             ???   (위키 미등록, Season 6+ Mutator)
-    # "Secret Secondary":        ???   (위키 미등록, Season 6+ Mutator)
     # "Duck and Cover":          ???   (위키 미등록, Season 6+ Warning)
     # "Ebonite Outbreak":        ???   (위키 미등록, Season 6+ Warning)
     # "Pit Jaw Colony":          ???   (위키 미등록, Season 6+ Warning)

@@ -24,16 +24,17 @@ const List<String> _allBuffs = [
   'Double XP', 'Gold Rush', 'Mineral Mania',
   'Low Gravity', 'Rich Atmosphere', 'Critical Weakness',
   'Golden Bugs', 'Volatile Guts', 'Blood Sugar',
+  'Secret Secondary',
 ];
 
 /// 모든 경고 목록
 const List<String> _allWarnings = [
-  'Cave Leech Cluster', 'Duck and Cover', 'Ebonite Outbreak',
-  'Elite Threat', 'Exploder Infestation', 'Haunted Cave',
+  'Cave Leech Cluster', 'Core Corruption', 'Duck and Cover', 'Ebonite Outbreak',
+  'Elite Threat', 'Exploder Infestation', 'Haunted Cave', 'High Gravity',
   'Lethal Enemies', 'Lithophage Outbreak', 'Low Oxygen',
   'Mactera Plague', 'Parasites', 'Pit Jaw Colony',
   'Regenerative Bugs', 'Rival Presence', 'Scrab Nesting Grounds',
-  'Shield Disruption', 'Swarmageddon',
+  'Shield Disruption', 'Swarmageddon', 'Unidentified Warning',
 ];
 
 /// Watchlist 설정 모달을 표시합니다.

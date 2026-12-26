@@ -23,7 +23,8 @@ class HomeWidgetService {
       if (!ms.isInitialized) return;
 
       final now = DateTime.now().toUtc();
-      final missions = ms.getMissionsForTime(now);
+      // 위젯에는 '오래된 데이터' 표시가 없으므로 현재 슬롯만 사용한다.
+      final missions = ms.allMissions[MissionService.getTimeKey(now)] ?? [];
       final doubleXpMissions =
           missions.where((m) => m.buff == 'Double XP').toList();
 
