@@ -51,6 +51,11 @@ jobs:
         target: [apk, appbundle, web]
     steps:
       - uses: actions/checkout@v4
+      # Gradle 8.14는 러너 기본값인 Java 25를 지원하지 않으므로 앱 타깃과 같은 17로 고정
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.41.2'
